@@ -90,10 +90,14 @@ jobs:
         with:
           script: |
             const { DEPLOY_ENVIRONMENT } = process.env
+            /* createRef needs the full ref (refs/tags/...), updateRef the
+               short form: the createRef attempt covers the first run on a
+               repository without the rolling tag yet, the 422 fallback
+               the subsequent runs. */
             github.rest.git.createRef({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              ref: `tags/${DEPLOY_ENVIRONMENT}`,
+              ref: `refs/tags/${DEPLOY_ENVIRONMENT}`,
               sha: context.sha
             }).catch(err => {
               if (err.status !== 422) throw err
@@ -179,7 +183,7 @@ jobs:
             const authors = []
             for (const commit of context.payload.commits) {
               if (commit.author && !authors.some((author) => isEqual(author, commit.author))) authors.push(commit.author)
-              if (commit.commiter && !authors.some((author) => isEqual(author, commit.comitter))) authors.push(commit.comitter)
+              if (commit.committer && !authors.some((author) => isEqual(author, commit.committer))) authors.push(commit.committer)
             }
 
             return {
