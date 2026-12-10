@@ -288,7 +288,9 @@ and -checksum and email addresses.
 
 Copy the [`development.yml`](./workflows/development.yml) and
 [`release.yml`](./workflows/release.yml) workflow definitions into your GitHub
-repository at `.github/workflows`.
+repository at `.github/workflows`. Also copy the sample
+[`.github/dependabot.yml`](./.github/dependabot.yml) to keep the action pins
+current (add an npm entry if your project has dependencies).
 
 In [`release.yml`](./workflows/release.yml), adjust the branches that trigger a
 deployment and configure the environment variables `SHOULD_DEPLOY` to your
@@ -302,11 +304,15 @@ respective urls.
 > should be easily adjusted to other `npm` compatible static-site generators
 > with `test` and `export` scripts.
 
-> **Note:** The workflows reference third-party actions by major-version tag
-> (e.g. `actions/github-script@v7`) to stay readable. For production use, pin
-> each of them to the full commit hash of the release you intend to use (e.g.
-> `actions/github-script@<sha>`), so a moved or hijacked tag cannot inject
-> code into the deployment pipeline and get access to the repository secrets.
+> **Note:** The workflows pin every third-party action to the full commit
+> hash of the referenced release, keeping the release tag readable as a
+> trailing comment (e.g. `actions/github-script@<sha> # v9.0.0`), so a moved
+> or hijacked tag cannot inject code into the deployment pipeline and get
+> access to the repository secrets. Let Dependabot maintain these pins —
+> it updates the hashes and keeps the version comments in sync. This
+> repository carries a ready-to-copy sample in
+> [`.github/dependabot.yml`](./.github/dependabot.yml); for projects with
+> npm dependencies, add a second `package-ecosystem: "npm"` entry.
 
 ### Webhook
 
