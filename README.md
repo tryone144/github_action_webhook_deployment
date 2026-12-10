@@ -430,8 +430,9 @@ latter are individually validated.
 
 - To generate a deployment-specific HTML root, the deployment-id and commit-sha
   are extracted from the webhook payload. These are validated to be a number and
-  sha1 string. Under these circumstances, they can't escape the configured root-
-  directory for that deployment.
+  a commit sha: 40 hex characters for a SHA-1 repository, 64 for a SHA-256
+  repository (GitHub's default for new repositories). Under these circumstances,
+  they can't escape the configured root-directory for that deployment.
 
 - The download URL to the generated asset is verified to point to a release
   asset in the configured repository. This URL is hardcoded in the deployment

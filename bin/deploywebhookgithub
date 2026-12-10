@@ -330,7 +330,7 @@ def handle_request():
     if (
         deployment_sha is None
         or type(deployment_sha) is not str
-        or len(deployment_sha) != 40
+        or len(deployment_sha) not in (40, 64)  # SHA-1 or SHA-256 repository
         or not all(c in hexdigits for c in deployment_sha)
     ):
         raise HttpError(400, f"Missing or malformed deployment sha '{deployment_sha}'")

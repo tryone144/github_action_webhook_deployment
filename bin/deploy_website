@@ -103,7 +103,7 @@ def validate_args(parser, args):
         errors.append(f"deployment_url '{args.deployment_url}' is not an URL")
     if re.fullmatch(r"\d{1,20}", args.deployment_id) is None:
         errors.append(f"deployment_id '{args.deployment_id}' is not a number")
-    if re.fullmatch(r"[0-9a-fA-F]{40}", args.deployment_sha) is None:
+    if re.fullmatch(r"[0-9a-fA-F]{40,64}", args.deployment_sha) is None:
         errors.append(f"deployment_sha '{args.deployment_sha}' is not a commit sha")
     artifact_url_pattern = (rf"https://api\.github\.com/repos/"
                             rf"{re.escape(args.repository)}/releases/assets/\d+")
